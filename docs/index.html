@@ -291,7 +291,7 @@
 <!-- ── Hero ─────────────────────────────────────────────────────────── -->
 <section class="hero-section">
   <div class="section-inner">
-    <img src="logo.png" alt="Serpens Tech" class="hero-logo" />
+    <img src="logo.png" alt="Serpens Tech" class="hero-logo" style="filter:brightness(0) invert(1)" />
     <h1>Practical tools.<br>Open code.</h1>
     <p>Serpens Tech builds open-source productivity software with transparent architecture and user-first design.</p>
     <div class="hero-cta">
@@ -310,10 +310,15 @@
 
     <div class="project-grid">
       <div class="project-card">
-        <span class="project-tag">Active</span>
-        <h3>Viper Suite</h3>
+        <div style="display:flex;align-items:center;gap:.65rem">
+          <img src="viper.png" alt="Viper Suite logo" style="width:36px;height:36px;object-fit:contain;" />
+          <h3>Viper Suite</h3>
+        </div>
         <p>A self-hosted task and budget management suite. Two apps — Crossed Viper and Leaf Viper — sharing one backend and database. Available on Web, Linux, Windows, and Android.</p>
-        <a href="https://github.com/serpens-tech/viper-suite" class="btn-secondary" style="margin-top:.5rem">View on GitHub</a>
+        <div style="display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.5rem">
+          <a href="https://viper.serpens-tech.com" class="btn-primary">Open App</a>
+          <a href="https://github.com/serpens-tech/viper-suite" class="btn-secondary">View on GitHub</a>
+        </div>
       </div>
     </div>
   </div>
@@ -359,7 +364,10 @@
     <p class="section-sub">For questions, partnerships, or general inquiries, reach out by email.</p>
 
     <div class="contact-card">
-      <h3>Serpens Tech</h3>
+      <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:.75rem">
+        <img src="logo.png" alt="Serpens Tech logo" style="width:40px;height:40px;object-fit:contain;" />
+        <h3 style="margin-bottom:0">Serpens Tech</h3>
+      </div>
       <p>Email: <a href="mailto:contact@serpens-tech.com">contact@serpens-tech.com</a></p>
       <p style="margin-top:.5rem">GitHub: <a href="https://github.com/serpens-tech">github.com/serpens-tech</a></p>
     </div>
@@ -367,7 +375,15 @@
 </section>
 
 <footer>
-  &copy; <span id="yr"></span> Serpens Tech &mdash; <a href="https://github.com/serpens-tech">GitHub</a>
+  <div style="display:flex;align-items:center;justify-content:center;gap:.5rem;margin-bottom:.4rem">
+    <img src="logo.png" alt="Serpens Tech" style="width:20px;height:20px;object-fit:contain;opacity:.7" />
+    <span>Serpens Tech</span>
+  </div>
+  <div>
+    &copy; <span id="yr"></span> &mdash;
+    <a href="https://github.com/serpens-tech">GitHub</a> &middot;
+    <a href="mailto:contact@serpens-tech.com">contact@serpens-tech.com</a>
+  </div>
 </footer>
 
 <script>document.getElementById('yr').textContent = new Date().getFullYear();</script>
