@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Serpens Tech</title>
+  <link rel="icon" type="image/png" href="logo.png" />
+  <meta name="description" content="Serpens Tech builds open-source productivity tools with transparent architecture and user-first design." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:       #f7fafc;
+      --bg2:      #eef3f9;
+      --card:     #ffffff;
+      --border:   #d9e2ee;
+      --text:     #0f172a;
+      --sub:      #64748b;
+      --accent:   #d97706;
+      --accent-l: #fef3c7;
+      --shadow:   0 8px 24px rgba(15,23,42,.08);
+      --shadow-h: 0 14px 36px rgba(15,23,42,.14);
+      --radius:   14px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg:       #0f172a;
+        --bg2:      #101a2f;
+        --card:     #182235;
+        --border:   #334155;
+        --text:     #f1f5f9;
+        --sub:      #94a3b8;
+        --accent:   #f59e0b;
+        --accent-l: #292106;
+        --shadow:   0 8px 24px rgba(0,0,0,.4);
+        --shadow-h: 0 14px 36px rgba(0,0,0,.58);
+      }
+    }
+
+    body {
+      font-family: 'Manrope', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* ── Nav ────────────────────────────────────────────────── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 60px;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: .6rem;
+      font-family: 'Sora', sans-serif;
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+
+    .nav-logo img { width: 28px; height: 28px; object-fit: contain; }
+
+    .nav-links {
+      display: flex;
+      gap: 1.8rem;
+      font-size: .9rem;
+      font-weight: 500;
+      color: var(--sub);
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    /* ── Sections ───────────────────────────────────────────── */
+    section { padding: 5rem 1.5rem; }
+    .bg-alt { background: var(--bg2); }
+
+    .section-inner {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: .75rem;
+    }
+
+    h2 {
+      font-family: 'Sora', sans-serif;
+      font-size: clamp(1.7rem, 4vw, 2.4rem);
+      font-weight: 800;
+      margin-bottom: 1rem;
+    }
+
+    .section-sub {
+      color: var(--sub);
+      font-size: 1.05rem;
+      max-width: 620px;
+      margin-bottom: 2.5rem;
+    }
+
+    /* ── Hero ───────────────────────────────────────────────── */
+    .hero-section {
+      padding: 6rem 1.5rem 5rem;
+      text-align: center;
+    }
+
+    .hero-section .section-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .hero-logo {
+      width: 72px;
+      height: 72px;
+      object-fit: contain;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-section h1 {
+      font-family: 'Sora', sans-serif;
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 800;
+      margin-bottom: 1rem;
+    }
+
+    .hero-section p {
+      color: var(--sub);
+      font-size: 1.1rem;
+      max-width: 580px;
+      margin-bottom: 2rem;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .75rem;
+      justify-content: center;
+    }
+
+    /* ── Buttons ────────────────────────────────────────────── */
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      padding: .6rem 1.4rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: .95rem;
+      display: inline-flex;
+      align-items: center;
+      gap: .4rem;
+      transition: opacity .15s;
+    }
+    .btn-primary:hover { opacity: .88; }
+
+    .btn-secondary {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: .6rem 1.4rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: .95rem;
+      display: inline-flex;
+      align-items: center;
+      gap: .4rem;
+      transition: box-shadow .15s;
+    }
+    .btn-secondary:hover { box-shadow: var(--shadow); }
+
+    /* ── Project cards ──────────────────────────────────────── */
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .project-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: .75rem;
+    }
+
+    .project-tag {
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-l);
+      border-radius: 6px;
+      padding: .2rem .55rem;
+      display: inline-block;
+    }
+
+    .project-card h3 {
+      font-family: 'Sora', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .project-card p {
+      color: var(--sub);
+      font-size: .95rem;
+      flex: 1;
+    }
+
+    /* ── Values ─────────────────────────────────────────────── */
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .value-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+    }
+
+    .value-card .icon { font-size: 1.5rem; margin-bottom: .6rem; }
+    .value-card h4 { font-weight: 700; margin-bottom: .4rem; }
+    .value-card p { color: var(--sub); font-size: .9rem; }
+
+    /* ── Contact ────────────────────────────────────────────── */
+    .contact-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      box-shadow: var(--shadow);
+      max-width: 480px;
+    }
+
+    .contact-card h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: .5rem; }
+    .contact-card p { color: var(--sub); font-size: .95rem; }
+    .contact-card a { color: var(--accent); }
+
+    /* ── Footer ─────────────────────────────────────────────── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 1.5rem 2rem;
+      text-align: center;
+      font-size: .85rem;
+      color: var(--sub);
+    }
+
+    footer a { color: var(--sub); }
+    footer a:hover { color: var(--text); }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">
+    <img src="logo.png" alt="Serpens Tech logo" />
+    Serpens Tech
+  </div>
+  <div class="nav-links">
+    <a href="#projects">Projects</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- ── Hero ─────────────────────────────────────────────────────────── -->
+<section class="hero-section">
+  <div class="section-inner">
+    <img src="logo.png" alt="Serpens Tech" class="hero-logo" />
+    <h1>Practical tools.<br>Open code.</h1>
+    <p>Serpens Tech builds open-source productivity software with transparent architecture and user-first design.</p>
+    <div class="hero-cta">
+      <a href="#projects" class="btn-primary">View Projects</a>
+      <a href="https://github.com/serpens-tech" class="btn-secondary">GitHub</a>
+    </div>
+  </div>
+</section>
+
+<!-- ── Projects ──────────────────────────────────────────────────────── -->
+<section class="bg-alt" id="projects">
+  <div class="section-inner">
+    <div class="section-label">Projects</div>
+    <h2>Open-source software</h2>
+    <p class="section-sub">All projects are fully open-source under the Apache 2.0 license. Inspect the code, self-host, or contribute.</p>
+
+    <div class="project-grid">
+      <div class="project-card">
+        <span class="project-tag">Active</span>
+        <h3>Viper Suite</h3>
+        <p>A self-hosted task and budget management suite. Two apps — Crossed Viper and Leaf Viper — sharing one backend and database. Available on Web, Linux, Windows, and Android.</p>
+        <a href="https://github.com/serpens-tech/viper-suite" class="btn-secondary" style="margin-top:.5rem">View on GitHub</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── About ─────────────────────────────────────────────────────────── -->
+<section id="about">
+  <div class="section-inner">
+    <div class="section-label">About</div>
+    <h2>Built in the open</h2>
+    <p class="section-sub">Serpens Tech is focused on building practical products with open code, clear architecture, and transparent development.</p>
+
+    <div class="values-grid">
+      <div class="value-card">
+        <div class="icon">🔍</div>
+        <h4>Transparent</h4>
+        <p>Full source code is always public. No hidden logic, no black boxes.</p>
+      </div>
+      <div class="value-card">
+        <div class="icon">🏠</div>
+        <h4>Self-hosted</h4>
+        <p>Run everything on your own infrastructure. Your data stays yours.</p>
+      </div>
+      <div class="value-card">
+        <div class="icon">🔓</div>
+        <h4>Open-source</h4>
+        <p>Apache 2.0 licensed. Inspect, fork, and deploy on your own terms.</p>
+      </div>
+      <div class="value-card">
+        <div class="icon">🎯</div>
+        <h4>Practical</h4>
+        <p>Tools built to solve real problems, without unnecessary complexity.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Contact ────────────────────────────────────────────────────────── -->
+<section class="bg-alt" id="contact">
+  <div class="section-inner">
+    <div class="section-label">Contact</div>
+    <h2>Get in touch</h2>
+    <p class="section-sub">For questions, partnerships, or general inquiries, reach out by email.</p>
+
+    <div class="contact-card">
+      <h3>Serpens Tech</h3>
+      <p>Email: <a href="mailto:contact@serpens-tech.com">contact@serpens-tech.com</a></p>
+      <p style="margin-top:.5rem">GitHub: <a href="https://github.com/serpens-tech">github.com/serpens-tech</a></p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  &copy; <span id="yr"></span> Serpens Tech &mdash; <a href="https://github.com/serpens-tech">GitHub</a>
+</footer>
+
+<script>document.getElementById('yr').textContent = new Date().getFullYear();</script>
+</body>
+</html>
